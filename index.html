@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Usajili - Kilimanjaro Digital Lab</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: 'Segoe UI', sans-serif;
+      color: #333;
+      background: url('bg1.jpg') no-repeat center center fixed;
+      background-size: cover;
+      animation: bgTransition 12s infinite;
+    }
+
+    @keyframes bgTransition {
+      0%   { background-image: url('bg1.jpg'); }
+      25%  { background-image: url('bg2.jpg'); }
+      50%  { background-image: url('bg3.jpg'); }
+      75%  { background-image: url('bg4.jpg'); }
+    }
+
+    .container {
+      max-width: 900px;
+      background-color: rgba(255, 255, 255, 0.92);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      margin-top: 30px;
+    }
+
+    h2 {
+      color: #007BFF;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .btn-primary {
+      background-color: #007BFF;
+      border: none;
+    }
+
+    .preview-box {
+      border: 2px solid #007BFF;
+      padding: 20px;
+      border-radius: 10px;
+      background-color: #f8f9fa;
+      margin: 20px 0;
+      display: none;
+    }
+
+    .preview-box img {
+      width: 100px;
+      height: 100px;
+      object-fit: cover;
+      border: 1px solid #ddd;
+    }
+  </style>
+</head>
+<body>
+  <div class="container mt-5">
+    <h2>FOMU YA USAJILI<br><small>Kilimanjaro Digital Lab - 2024/2025</small></h2>
+    <p class="text-center">P.O.BOX 3041, Himo - Moshi (TZ)<br>
+    Simu: 0628403972 & 0757168967 | Email: kilimanjarodigitrallab@gmail.com<br>
+    Mahali: Nyuma ya NMB Bank, Himo Town</p>
+
+    <!-- FOMU YA USAJILI -->
+    <form id="registrationForm" action="submit.php" method="POST" enctype="multipart/form-data" style="display: block;">
+      <div class="mb-3">
+        <label class="form-label"><strong>1. Jina Kamili:</strong></label>
+        <input type="text" name="first_name" class="form-control" placeholder="Jina la Kwanza" required />
+        <input type="text" name="last_name" class="form-control mt-2" placeholder="Jina la Mwisho" required />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label"><strong>2. Jinsia:</strong></label>
+        <select name="gender" class="form-select" required>
+          <option value="">Chagua jinsia</option>
+          <option value="Mume">Mume</option>
+          <option value="Mke">Mke</option>
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label"><strong>3. Tarehe ya Kuzaliwa:</strong></label>
+        <input type="date" name="dob" class="form-control" required />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label"><strong>4. Anwani:</strong></label>
+        <select name="address" class="form-select" required>
+          <option value="">Chagua anwani</option>
+          <option value="Holili">Holili</option>
+          <option value="Marangu">Marangu</option>
+          <option value="Njia Panda">Njia Panda</option>
+          <option value="Himo">Himo</option>
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label"><strong>5. Simu ya Mwanafunzi:</strong></label>
+        <input type="tel" name="phone" class="form-control" placeholder="07XXXXXXXX" required />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label"><strong>6. Kiwango cha Elimu:</strong></label>
+        <select name="education" class="form-select" required>
+          <option value="">Chagua kiwango</option>
+          <option value="Primary">Msingi</option>
+          <option value="Secondary">Sekondari</option>
+          <option value="University">Chuo Kikuu</option>
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label"><strong>7. Mwaka uliokwisha:</strong></label>
+        <input type="number" name="graduation_year" class="form-control" min="1990" max="2025" required />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label"><strong>8. Coarse unayotaka kusoma :</strong></label>
+        <select name="course" class="form-select" required>
+          <option value="">Chagua coarse</option>
+          <option value="Computer Course (Msingi)">Computer Course (Msingi)</option>
+          <option value="Computer Course">Computer Course</option>
+          <option value="Ujasiriamali">Ujasiriamali</option>
+          <option value="English Course">English Course</option>
+          <option value="Pre Form One">Pre Form One</option>
+          <option value="Pre Form Five">Pre Form Five</option>
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label"><strong>9. Jina la Mzazi/Mlezi:</strong></label>
+        <input type="text" name="guardian_name" class="form-control" required />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label"><strong>10. Simu ya Mzazi:</strong></label>
+        <input type="tel" name="guardian_phone" class="form-control" placeholder="07XXXXXXXX" required />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label"><strong>11. Anwani ya Mzazi:</strong></label>
+        <input type="text" name="guardian_address" class="form-control" required />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label"><strong>12. Una tatizo la afya au ulemavu?</strong></label>
+        <select name="disability" class="form-select" onchange="toggleDisability(this)">
+          <option value="No">Hapana</option>
+          <option value="Yes">Ndio</option>
+        </select>
+        <textarea name="disability_description" class="form-control mt-2" placeholder="Eleza tatizo..." style="display:none;"></textarea>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label"><strong>13. Picha ya Passport:</strong></label>
+        <input type="file" name="passport_photo" class="form-control" accept="image/*" required />
+      </div>
+
+      <button type="button" onclick="showPreview()" class="btn btn-primary w-100">Hakiki Taarifa Kabla ya Kutoa</button>
+    </form>
+
+    <!-- PREVIEW YA TAARIFA -->
+    <div id="previewBox" class="preview-box">
+      <h4>Tazama Taarifa Zako</h4>
+      <p><strong>Jina:</strong> <span id="p-name"></span></p>
+      <p><strong>Jinsia:</strong> <span id="p-gender"></span></p>
+      <p><strong>Tarehe ya Kuzaliwa:</strong> <span id="p-dob"></span></p>
+      <p><strong>Anwani:</strong> <span id="p-address"></span></p>
+      <p><strong>Simu:</strong> <span id="p-phone"></span></p>
+      <p><strong>Kiwango:</strong> <span id="p-education"></span></p>
+      <p><strong>Mwaka:</strong> <span id="p-year"></span></p>
+      <p><strong>Mkoa:</strong> <span id="p-course"></span></p>
+      <p><strong>Mzazi:</strong> <span id="p-guardian"></span></p>
+      <p><strong>Simu ya Mzazi:</strong> <span id="p-guardian-phone"></span></p>
+      <p><strong>Anwani ya Mzazi:</strong> <span id="p-guardian-address"></span></p>
+      <p><strong>Tatizo la Afya:</strong> <span id="p-disability"></span></p>
+      <p><strong>Picha:</strong> <img id="p-photo" src="" alt="Picha ya passport" /></p>
+      <p class="text-danger"><small><strong>Wahimbia:</strong> Hakikisha taarifa zote ni sahihi kabla ya kutoa.</small></p>
+      <button onclick="editForm()" class="btn btn-warning">Hariri</button>
+      <button onclick="submitForm()" class="btn btn-success">Tuma Fomu</button>
+    </div>
+  </div>
+
+  <script>
+    function toggleDisability(select) {
+      const textarea = select.nextElementSibling;
+      textarea.style.display = select.value === "Yes" ? "block" : "none";
+    }
+
+    function showPreview() {
+      document.getElementById("p-name").textContent = 
+        document.querySelector("input[name='first_name']").value + " " + 
+        document.querySelector("input[name='last_name']").value;
+
+      document.getElementById("p-gender").textContent = 
+        document.querySelector("select[name='gender']").value;
+
+      document.getElementById("p-dob").textContent = 
+        document.querySelector("input[name='dob']").value;
+
+      document.getElementById("p-address").textContent = 
+        document.querySelector("select[name='address']").value;
+
+      document.getElementById("p-phone").textContent = 
+        document.querySelector("input[name='phone']").value;
+
+      document.getElementById("p-education").textContent = 
+        document.querySelector("select[name='education']").value;
+
+      document.getElementById("p-year").textContent = 
+        document.querySelector("input[name='graduation_year']").value;
+
+      document.getElementById("p-course").textContent = 
+        document.querySelector("select[name='course']").value;
+
+      document.getElementById("p-guardian").textContent = 
+        document.querySelector("input[name='guardian_name']").value;
+
+      document.getElementById("p-guardian-phone").textContent = 
+        document.querySelector("input[name='guardian_phone']").value;
+
+      document.getElementById("p-guardian-address").textContent = 
+        document.querySelector("input[name='guardian_address']").value;
+
+      const disability = document.querySelector("select[name='disability']").value;
+      const desc = document.querySelector("textarea[name='disability_description']").value;
+      document.getElementById("p-disability").textContent = 
+        disability === "Yes" ? "Ndio: " + desc : "Hapana";
+
+      const photo = document.querySelector("input[name='passport_photo']").files[0];
+      if (photo) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          document.getElementById("p-photo").src = e.target.result;
+        }
+        reader.readAsDataURL(photo);
+      }
+
+      document.getElementById("registrationForm").style.display = "none";
+      document.getElementById("previewBox").style.display = "block";
+    }
+
+    function editForm() {
+      document.getElementById("previewBox").style.display = "none";
+      document.getElementById("registrationForm").style.display = "block";
+    }
+
+    function submitForm() {
+      const form = document.getElementById("registrationForm");
+      const formData = new FormData(form);
+      fetch('submit.php', {
+        method: 'POST',
+        body: formData
+      })
+      .then(response => response.text())
+      .then(data => {
+        alert("Asante! Usajili wako umefanikiwa.");
+        window.location.reload();
+      })
+      .catch(error => {
+        alert("Hitilafu imetokea. Jaribu tena.");
+        console.error(error);
+      });
+    }
+  </script>
+</body>
+</html>
